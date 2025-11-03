@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12월 13일 파티룸 후보 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .party-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .party-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .party-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .party-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .party-content {
+            padding: 25px;
+        }
+
+        .party-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .party-info {
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .info-icon {
+            font-size: 1.2em;
+            margin-right: 10px;
+            width: 25px;
+        }
+
+        .price {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .facilities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .facility-tag {
+            background: #e8eaf6;
+            color: #5c6bc0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .link-button {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+        }
+
+        .link-button:hover {
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .footer p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* 갤러리 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 1000px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            padding: 10px 20px;
+            user-select: none;
+        }
+
+        .gallery-prev {
+            left: 10px;
+        }
+
+        .gallery-next {
+            right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .party-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 12월 13일 파티룸 후보 🎉</h1>
+            <p>마음에 드는 곳을 확인하고 카톡으로 알려주세요!</p>
+        </div>
+
+        <div class="party-grid">
+            <!-- 파티룸 1: HYBE 루프탑 -->
+            <div class="party-card">
+                <img src="https://via.placeholder.com/400x250/667eea/ffffff?text=HYBE+루프탑" 
+                     alt="HYBE 루프탑 용산파티룸 서빛" 
+                     class="party-image"
+                     onclick="openGallery(0, 0)">
+                
+                <div class="party-content">
+                    <div class="party-title">HYBE 루프탑 용산파티룸 서빛</div>
+                    
+                    <div class="party-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span>신용산역</span>
+                        </div>
+                    </div>
+
+                    <div class="price">₩240,000 <span style="font-size: 0.5em; color: #999;">올나잇</span></div>
+
+                    <div class="description">
+                        <strong>🏠 공간소개</strong><br>
+                        HYBE 사옥 인근의 프리미엄 루프탑 파티룸입니다. 탁 트인 용산 전망과 함께 특별한 파티를 즐기실 수 있습니다. 깔끔하고 모던한 인테리어로 꾸며져 있으며, 각종 편의시설이 완비되어 있습니다.
+                    </div>
+
+                    <div class="facilities">
+                        <span class="facility-tag">🎤 노래방</span>
+                        <span class="facility-tag">📺 빔프로젝터</span>
+                        <span class="facility-tag">🍳 주방시설</span>
+                        <span class="facility-tag">🎮 보드게임</span>
+                        <span class="facility-tag">❄️ 냉장고</span>
+                        <span class="facility-tag">🌟 루프탑</span>
+                    </div>
+
+                    <a href="https://www.spacecloud.kr/space/53704?source=detail-page" 
+                       target="_blank" 
+                       class="link-button">
+                        자세히 보기 →
+                    </a>
+                </div>
+            </div>
+
+            <!-- 파티룸 2: 강남역 더밀실 -->
+            <div class="party-card">
+                <img src="https://via.placeholder.com/400x250/764ba2/ffffff?text=강남역+더밀실" 
+                     alt="강남역3초 완벽 파티룸[더밀실]" 
+                     class="party-image"
+                     onclick="openGallery(1, 0)">
+                
+                <div class="party-content">
+                    <div class="party-title">강남역3초 완벽 파티룸[더밀실]</div>
+                    
+                    <div class="party-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span>강남역</span>
+                        </div>
+                    </div>
+
+                    <div class="price">₩330,000 <span style="font-size: 0.5em; color: #999;">올나잇(18~10)</span></div>
+
+                    <div class="description">
+                        <strong>🏠 공간소개</strong><br>
+                        강남역 3초 거리의 최고 접근성! 완벽한 시설을 갖춘 프리미엄 파티룸입니다. 넓은 공간과 최신 시설로 편안하고 즐거운 파티를 즐기실 수 있습니다. 방음이 잘 되어 있어 시간 걱정 없이 즐기실 수 있습니다.
+                    </div>
+
+                    <div class="facilities">
+                        <span class="facility-tag">🎤 고급 노래방</span>
+                        <span class="facility-tag">📺 대형 TV</span>
+                        <span class="facility-tag">🍳 풀 주방</span>
+                        <span class="facility-tag">🎮 게임기</span>
+                        <span class="facility-tag">❄️ 대형 냉장고</span>
+                        <span class="facility-tag">🛋️ 프리미엄 소파</span>
+                    </div>
+
+                    <a href="https://www.spacecloud.kr/space/64859" 
+                       target="_blank" 
+                       class="link-button">
+                        자세히 보기 →
+                    </a>
+                </div>
+            </div>
+
+            <!-- 파티룸 3-7: 나머지 파티룸들 (템플릿) -->
+            <div class="party-card">
+                <img src="https://via.placeholder.com/400x250/f093fb/ffffff?text=파티룸+3" 
+                     alt="파티룸 3" 
+                     class="party-image">
+                
+                <div class="party-content">
+                    <div class="party-title">파티룸 이름 3</div>
+                    
+                    <div class="party-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span>위치</span>
+                        </div>
+                    </div>
+
+                    <div class="price">₩000,000 <span style="font-size: 0.5em; color: #999;">올나잇</span></div>
+
+                    <div class="description">
+                        <strong>🏠 공간소개</strong><br>
+                        공간 소개 내용을 여기에 입력하세요.
+                    </div>
+
+                    <div class="facilities">
+                        <span class="facility-tag">🎤 시설1</span>
+                        <span class="facility-tag">📺 시설2</span>
+                        <span class="facility-tag">🍳 시설3</span>
+                    </div>
+
+                    <a href="#" target="_blank" class="link-button">
+                        자세히 보기 →
+                    </a>
+                </div>
+            </div>
+
+            <div class="party-card">
+                <img src="https://via.placeholder.com/400x250/4facfe/ffffff?text=파티룸+4" 
+                     alt="파티룸 4" 
+                     class="party-image">
+                
+                <div class="party-content">
+                    <div class="party-title">파티룸 이름 4</div>
+                    
+                    <div class="party-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span>위치</span>
+                        </div>
+                    </div>
+
+                    <div class="price">₩000,000 <span style="font-size: 0.5em; color: #999;">올나잇</span></div>
+
+                    <div class="description">
+                        <strong>🏠 공간소개</strong><br>
+                        공간 소개 내용을 여기에 입력하세요.
+                    </div>
+
+                    <div class="facilities">
+                        <span class="facility-tag">🎤 시설1</span>
+                        <span class="facility-tag">📺 시설2</span>
+                        <span class="facility-tag">🍳 시설3</span>
+                    </div>
+
+                    <a href="#" target="_blank" class="link-button">
+                        자세히 보기 →
+                    </a>
+                </div>
+            </div>
+
+            <div class="party-card">
+                <img src="https://via.placeholder.com/400x250/00f2fe/ffffff?text=파티룸+5" 
+                     alt="파티룸 5" 
+                     class="party-image">
+                
+                <div class="party-content">
+                    <div class="party-title">파티룸 이름 5</div>
+                    
+                    <div class="party-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span>위치</span>
+                        </div>
+                    </div>
+
+                    <div class="price">₩000,000 <span style="font-size: 0.5em; color: #999;">올나잇</span></div>
+
+                    <div class="description">
+                        <strong>🏠 공간소개</strong><br>
+                        공간 소개 내용을 여기에 입력하세요.
+                    </div>
+
+                    <div class="facilities">
+                        <span class="facility-tag">🎤 시설1</span>
+                        <span class="facility-tag">📺 시설2</span>
+                        <span class="facility-tag">🍳 시설3</span>
+                    </div>
+
+                    <a href="#" target="_blank" class="link-button">
+                        자세히 보기 →
+                    </a>
+                </div>
+            </div>
+
+            <div class="party-card">
+                <img src="https://via.placeholder.com/400x250/43e97b/ffffff?text=파티룸+6" 
+                     alt="파티룸 6" 
+                     class="party-image">
+                
+                <div class="party-content">
+                    <div class="party-title">파티룸 이름 6</div>
+                    
+                    <div class="party-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span>위치</span>
+                        </div>
+                    </div>
+
+                    <div class="price">₩000,000 <span style="font-size: 0.5em; color: #999;">올나잇</span></div>
+
+                    <div class="description">
+                        <strong>🏠 공간소개</strong><br>
+                        공간 소개 내용을 여기에 입력하세요.
+                    </div>
+
+                    <div class="facilities">
+                        <span class="facility-tag">🎤 시설1</span>
+                        <span class="facility-tag">📺 시설2</span>
+                        <span class="facility-tag">🍳 시설3</span>
+                    </div>
+
+                    <a href="#" target="_blank" class="link-button">
+                        자세히 보기 →
+                    </a>
+                </div>
+            </div>
+
+            <div class="party-card">
+                <img src="https://via.placeholder.com/400x250/fa709a/ffffff?text=파티룸+7" 
+                     alt="파티룸 7" 
+                     class="party-image">
+                
+                <div class="party-content">
+                    <div class="party-title">파티룸 이름 7</div>
+                    
+                    <div class="party-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span>위치</span>
+                        </div>
+                    </div>
+
+                    <div class="price">₩000,000 <span style="font-size: 0.5em; color: #999;">올나잇</span></div>
+
+                    <div class="description">
+                        <strong>🏠 공간소개</strong><br>
+                        공간 소개 내용을 여기에 입력하세요.
+                    </div>
+
+                    <div class="facilities">
+                        <span class="facility-tag">🎤 시설1</span>
+                        <span class="facility-tag">📺 시설2</span>
+                        <span class="facility-tag">🍳 시설3</span>
+                    </div>
+
+                    <a href="#" target="_blank" class="link-button">
+                        자세히 보기 →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>💬 투표 방법</h3>
+            <p>마음에 드는 파티룸을 확인하신 후,<br>카톡으로 선택한 곳의 이름을 알려주세요!</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">복수 선택 가능합니다 ✨</p>
+        </div>
+    </div>
+
+    <!-- 이미지 갤러리 모달 (나중에 추가 가능) -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <span class="gallery-nav gallery-prev" onclick="changeImage(-1)">&#10094;</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <span class="gallery-nav gallery-next" onclick="changeImage(1)">&#10095;</span>
+        </div>
+    </div>
+
+    <script>
+        // 이미지 갤러리 데이터 (나중에 실제 이미지 URL로 교체)
+        const galleries = [
+            // 파티룸 1: HYBE 루프탑
+            [
+                'https://via.placeholder.com/800x600/667eea/ffffff?text=HYBE+루프탑+1',
+                'https://via.placeholder.com/800x600/667eea/ffffff?text=HYBE+루프탑+2',
+                'https://via.placeholder.com/800x600/667eea/ffffff?text=HYBE+루프탑+3'
+            ],
+            // 파티룸 2: 강남역 더밀실
+            [
+                'https://via.placeholder.com/800x600/764ba2/ffffff?text=강남역+더밀실+1',
+                'https://via.placeholder.com/800x600/764ba2/ffffff?text=강남역+더밀실+2',
+                'https://via.placeholder.com/800x600/764ba2/ffffff?text=강남역+더밀실+3'
+            ]
+        ];
+
+        let currentGallery = 0;
+        let currentImage = 0;
+
+        function openGallery(galleryIndex, imageIndex) {
+            currentGallery = galleryIndex;
+            currentImage = imageIndex;
+            document.getElementById('modalImage').src = galleries[galleryIndex][imageIndex];
+            document.getElementById('imageModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        function changeImage(direction) {
+            const gallery = galleries[currentGallery];
+            currentImage = (currentImage + direction + gallery.length) % gallery.length;
+            document.getElementById('modalImage').src = gallery[currentImage];
+        }
+
+        // ESC 키로 모달 닫기
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // 모달 배경 클릭시 닫기
+        document.getElementById('imageModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
